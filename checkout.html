@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Checkout | Eva Soul Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f6f7fb;
+      --card-bg: #ffffff;
+      --text-dark: #1c1e26;
+      --text-muted: #646a7a;
+      --border-color: #e2e6ef;
+      --accent-green: #16a34a;
+      --accent-blue: #0070ba;
+      --accent-gold-bg: #fffbeb;
+      --accent-gold-border: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* Top Social Proof Header */
+    .checkout-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .happy-customers {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatars {
+      display: flex;
+    }
+    .avatars img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      margin-left: -10px;
+    }
+    .avatars img:first-child { margin-left: 0; }
+    .happy-customers span {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #252836;
+    }
+    .secure-badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Main 2-Column Layout */
+    .checkout-container {
+      max-width: 1060px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    h2.section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #181a20;
+    }
+
+    /* Left Column: Cart Summary */
+    .bundle-banner {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-color);
+      position: relative;
+      background: #1a1025;
+    }
+    .bundle-banner img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08);
+    }
+    .bundle-overlay-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(26, 16, 37, 0.9);
+      color: #f5b942;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .product-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .product-info h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .digital-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .price-col {
+      text-align: right;
+    }
+    .strike-price {
+      text-decoration: line-through;
+      color: #8f96a6;
+      font-size: 0.85rem;
+      display: block;
+    }
+    .active-price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #181a20;
+    }
+
+    /* Dynamic Add-on Line Items in Summary */
+    .addon-summary-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border-color);
+      color: #2d313d;
+    }
+
+    .totals-box {
+      padding-top: 14px;
+    }
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .grand-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #111318;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 6px;
+    }
+
+    .guarantee-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+    .guarantee-box h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .guarantee-box p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Right Column: Customer Info & Payment */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #323643;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd2e0;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus {
+      border-color: var(--accent-blue);
+    }
+    .helper-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Payment Method Selector Box */
+    .payment-option {
+      border: 2px solid var(--accent-blue);
+      background: #f0f7ff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .payment-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: #003087;
+    }
+    .card-icons {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Order Bumps ("Recommended for You") */
+    .bump-card {
+      background: var(--accent-gold-bg);
+      border: 2px dashed var(--accent-gold-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .bump-card:hover {
+      transform: translateY(-1px);
+    }
+    .bump-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .bump-header input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: #d97706;
+      cursor: pointer;
+    }
+    .bump-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #92400e;
+    }
+    .bump-desc {
+      font-size: 0.83rem;
+      color: #4b5563;
+      margin-top: 4px;
+      padding-left: 28px;
+    }
+
+    /* PayPal Submit Button */
+    .pay-btn {
+      width: 100%;
+      background: #ffc439;
+      color: #111827;
+      border: none;
+      padding: 16px 24px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 6px 18px rgba(255, 196, 57, 0.45);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .pay-btn:hover {
+      background: #f5b922;
+      transform: translateY(-1px);
+    }
+
+    .terms-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP SOCIAL PROOF BAR -->
+  <header class="checkout-header">
+    <div class="header-inner">
+      <div class="happy-customers">
+        <div class="avatars">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Customer 1">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="Customer 2">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Customer 3">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Customer 4">
+        </div>
+        <span>10,000+ happy customers</span>
+      </div>
+      <div class="secure-badge">🔒 256-Bit SSL Encrypted Checkout</div>
+    </div>
+  </header>
+
+  <!-- MAIN 2-COLUMN CHECKOUT -->
+  <main class="checkout-container">
+
+    <!-- LEFT COLUMN: CART SUMMARY -->
+    <section class="panel">
+      <h2 class="section-title">Cart Summary</h2>
+
+      <div class="bundle-banner">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Soulmate Sketch & Astrology Blueprint">
+        <div class="bundle-overlay-tag">✦ Digital Portrait + Astrology Blueprint</div>
+      </div>
+
+      <div class="product-row">
+        <div class="product-info">
+          <h3>Soulmate Sketch & Reading</h3>
+          <span class="digital-tag">⬇ Digital Product (Email Delivery)</span>
+        </div>
+        <div class="price-col">
+          <span class="strike-price">$59.00</span>
+          <span class="active-price">$19.95</span>
+        </div>
+      </div>
+
+      <!-- Selected Add-ons appear dynamically here -->
+      <div id="dynamicAddonsList"></div>
+
+      <div class="totals-box">
+        <div class="total-line">
+          <span>Subtotal</span>
+          <span id="subtotalText">$19.95</span>
+        </div>
+        <div class="total-line">
+          <span>Digital Processing Fee</span>
+          <span>$0.00</span>
+        </div>
+        <div class="grand-total">
+          <span>TOTAL</span>
+          <span id="totalText">$19.95 USD</span>
+        </div>
+        <p class="helper-text" style="margin-top: 10px;">
+          Immediate processing begins once your payment is approved. Delivered to your inbox within 24 hours.
+        </p>
+      </div>
+
+      <div class="guarantee-box">
+        <h4>🛡️ 30-Day Satisfaction Guarantee</h4>
+        <p>Eva Soul Studio offers a full refund within 30 days of purchase if you are not satisfied with your digital portrait or reading. For support, email <strong>playbotmaster0025@gmail.com</strong>.</p>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: CUSTOMER INFO & ORDER BUMPS -->
+    <section class="panel">
+      <h2 class="section-title">Customer Information</h2>
+
+      <div class="form-group">
+        <label>Your First Name *</label>
+        <input type="text" id="custName" placeholder="Enter your name" required />
+      </div>
+
+      <div class="form-group">
+        <label>Email Address * (To receive your sketch & reading)</label>
+        <input type="email" id="custEmail" placeholder="you@example.com" required />
+        <div class="helper-text">Double-check your email—your high-res portrait will be sent here.</div>
+      </div>
+
+      <h2 class="section-title" style="margin-top: 24px;">Payment Information</h2>
+      <p class="helper-text" style="margin-bottom: 12px;">All transactions are secure and encrypted via PayPal (Supports PayPal Balance, Visa, Mastercard & Amex).</p>
+
+      <div class="payment-option">
+        <div class="payment-left">
+          <input type="radio" checked />
+          <span>PayPal / Debit or Credit Card</span>
+        </div>
+        <div class="card-icons">VISA • MC • AMEX</div>
+      </div>
+
+      <h2 class="section-title">Recommended for You</h2>
+
+      <!-- Order Bump 1 -->
+      <label class="bump-card" for="bumpExpress">
+        <div class="bump-header">
+          <input type="checkbox" id="bumpExpress" onchange="updateCart()" />
+          <span class="bump-title">✅ EXPRESS 2h Delivery! (+$19.00)</span>
+        </div>
+        <p class="bump-desc">Eva prioritizes your energy reading NOW, and you receive your portrait in the next 2 hours instead of the regular 24–48h. Only $19.</p>
+      </label>
+
+      <!-- Order Bump 2 -->
+      <label class="bump-card" for="bumpPremium">
+        <div class="bump-header">
+          <input type="checkbox" id="bumpPremium" onchange="updateCart()" />
+          <span class="bump-title">✅ My Soulmate's Initials & Full Profile (+$29.00)</span>
+        </div>
+        <p class="bump-desc">POPULAR! Discover their likely initials, when & where you’ll meet, career vibe, height, and personality traits. Today for $29.</p>
+      </label>
+
+      <button class="pay-btn" onclick="proceedToPayPal()">
+        Pay <span id="btnPrice">$19.95</span> with PayPal →
+      </button>
+
+      <p class="terms-note">
+        By clicking Pay Now, you agree to our Terms of Sale and acknowledge that all portraits & readings are provided for entertainment and personal reflection purposes only.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    const WEB3FORMS_KEY = "159654be-7215-4fe4-ba91-628ea5325d97";
+
+    // YAHAN APNE PAYPAL PAYMENT LINKS DALEIN:
+    // (Base $19.95 link zaroori hai; baaki 3 optional hain agar aap alag price links banayein)
+    const PAYPAL_LINKS = {
+      baseOnly: "https://www.paypal.com/ncp/payment/YOUR_19_95_LINK",       // $19.95
+      withExpress: "https://www.paypal.com/ncp/payment/YOUR_38_95_LINK",    // $19.95 + $19 = $38.95
+      withPremium: "https://www.paypal.com/ncp/payment/YOUR_48_95_LINK",    // $19.95 + $29 = $48.95
+      withBoth: "https://www.paypal.com/ncp/payment/YOUR_67_95_LINK"        // $19.95 + $19 + $29 = $67.95
+    };
+
+    // Quiz page se aaya hua Name aur Email auto-fill karega
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("name")) document.getElementById("custName").value = params.get("name");
+      if (params.get("email")) document.getElementById("custEmail").value = params.get("email");
+    });
+
+    function updateCart() {
+      const basePrice = 19.95;
+      const expressChecked = document.getElementById("bumpExpress").checked;
+      const premiumChecked = document.getElementById("bumpPremium").checked;
+
+      let total = basePrice;
+      let addonHTML = "";
+
+      if (expressChecked) {
+        total += 19.00;
+        addonHTML += `<div class="addon-summary-item"><span>⚡ Express 2h Delivery</span><strong>+$19.00</strong></div>`;
+      }
+      if (premiumChecked) {
+        total += 29.00;
+        addonHTML += `<div class="addon-summary-item"><span>✨ Soulmate Initials & Full Profile</span><strong>+$29.00</strong></div>`;
+      }
+
+      document.getElementById("dynamicAddonsList").innerHTML = addonHTML;
+      document.getElementById("subtotalText").innerText = "$" + total.toFixed(2);
+      document.getElementById("totalText").innerText = "$" + total.toFixed(2) + " USD";
+      document.getElementById("btnPrice").innerText = "$" + total.toFixed(2);
+    }
+
+    function proceedToPayPal() {
+      const name = document.getElementById("custName").value.trim();
+      const email = document.getElementById("custEmail").value.trim();
+      const express = document.getElementById("bumpExpress").checked;
+      const premium = document.getElementById("bumpPremium").checked;
+
+      if (!name || !email) {
+        alert("Please enter your Name and Email Address first so we know where to send your sketch!");
+        return;
+      }
+
+      let selectedLink = PAYPAL_LINKS.baseOnly;
+      let orderSummary = "Base Sketch ($19.95)";
+
+      if (express && premium) {
+        selectedLink = PAYPAL_LINKS.withBoth.includes("YOUR_") ? PAYPAL_LINKS.baseOnly : PAYPAL_LINKS.withBoth;
+        orderSummary = "Base Sketch + Express 2h + Premium Initials ($67.95)";
+      } else if (express) {
+        selectedLink = PAYPAL_LINKS.withExpress.includes("YOUR_") ? PAYPAL_LINKS.baseOnly : PAYPAL_LINKS.withExpress;
+        orderSummary = "Base Sketch + Express 2h Delivery ($38.95)";
+      } else if (premium) {
+        selectedLink = PAYPAL_LINKS.withPremium.includes("YOUR_") ? PAYPAL_LINKS.baseOnly : PAYPAL_LINKS.withPremium;
+        orderSummary = "Base Sketch + Premium Initials ($48.95)";
+      }
+
+      // Aapke Gmail par checkout intent log bhejega
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Checkout Clicked: ${name} (${orderSummary})`,
+          Customer_Name: name,
+          Customer_Email: email,
+          Selected_Package: orderSummary
+        })
+      }).catch(() => {});
+
+      if (selectedLink.includes("YOUR_")) {
+        alert("Checkout design ready hai! Ab PAYPAL_LINKS mein apna PayPal Payment Link URL paste karein.");
+      } else {
+        window.location.href = selectedLink;
+      }
+    }
+  </script>
+</body>
+</html>

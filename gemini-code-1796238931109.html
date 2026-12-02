@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discover Your Soulmate Sketch | Psychic Portrait & Reading</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e071a;
+      --bg-card: #1a0f2e;
+      --bg-card-hover: #251642;
+      --accent-gold: #f5b942;
+      --accent-gold-hover: #ffca5c;
+      --accent-purple: #9d50bb;
+      --text-main: #ffffff;
+      --text-muted: #c4b5d6;
+      --border-glow: rgba(157, 80, 187, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top center, #231142 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Urgency Banner */
+    .top-banner {
+      background: linear-gradient(90deg, #6e2b9e, #9d50bb, #6e2b9e);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* Header / Brand */
+    header {
+      text-align: center;
+      padding: 16px 0 28px;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      background: rgba(26, 15, 46, 0.75);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 36px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 185, 66, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--accent-gold);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+
+    /* Sketch Preview Card */
+    .sketch-showcase {
+      position: relative;
+      max-width: 300px;
+      margin: 0 auto 28px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(245, 185, 66, 0.5);
+      box-shadow: 0 0 30px rgba(157, 80, 187, 0.4);
+    }
+
+    .sketch-showcase img {
+      width: 100%;
+      display: block;
+      filter: contrast(1.05);
+    }
+
+    .sketch-caption {
+      background: rgba(14, 7, 26, 0.88);
+      padding: 8px;
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* Primary CTA Button */
+    .cta-btn {
+      background: linear-gradient(135deg, var(--accent-gold), #e09619);
+      color: #140a24;
+      border: none;
+      padding: 18px 36px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 8px 25px rgba(245, 185, 66, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--accent-gold-hover), #f5a623);
+      box-shadow: 0 12px 30px rgba(245, 185, 66, 0.5);
+    }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* QUIZ MODAL / SECTION */
+    #quiz-section {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .progress-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-gold));
+      transition: width 0.35s ease;
+    }
+
+    .quiz-step {
+      display: none;
+    }
+
+    .quiz-step.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .quiz-question {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 16px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .option-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-gold);
+      transform: translateX(4px);
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(14, 7, 26, 0.8);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    /* Loading / Analyzing Screen */
+    #analyzing-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(245, 185, 66, 0.2);
+      border-top-color: var(--accent-gold);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Result / Checkout Screen */
+    #result-screen {
+      display: none;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-gold);
+      border-radius: 20px;
+      padding: 32px 24px;
+    }
+
+    .price-box {
+      background: rgba(245, 185, 66, 0.1);
+      border: 1px dashed var(--accent-gold);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 22px 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .new-price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-left: 10px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      margin-top: 40px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .review-card {
+      background: rgba(26, 15, 46, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .stars {
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .review-author {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* Footer Disclaimer */
+    footer {
+      text-align: center;
+      padding: 40px 20px 24px;
+      font-size: 0.78rem;
+      color: #8b7ba3;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-banner">
+    ✨ High Demand: Only 4 Sketch Spots Left Today!
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">✦ AURA & SOUL ✦</div>
+    </header>
+
+    <!-- STEP 0: LANDING HERO -->
+    <main id="landing-section" class="hero">
+      <div class="badge">🔮 48,000+ Soulmates Revealed</div>
+      <h1>See the Face of Your <span>True Soulmate</span> Drawn For You Today</h1>
+      <p>Answer 4 quick questions about your energy and birth chart so our intuitive artist can sketch the person destined for you.</p>
+
+      <div class="sketch-showcase">
+        <!-- Placeholder artistic portrait image -->
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80" alt="Hand Drawn Soulmate Portrait Example">
+        <div class="sketch-caption">✓ Delivered Digitally in 24 Hours</div>
+      </div>
+
+      <button class="cta-btn" onclick="startQuiz()">Reveal My Soulmate Sketch →</button>
+
+      <div class="trust-row">
+        <span>⭐ 4.9/5 Average Rating</span>
+        <span>🔒 100% Private & Confidential</span>
+        <span>⚡ Fast Email Delivery</span>
+      </div>
+    </main>
+
+    <!-- MULTI-STEP QUIZ CONTAINER -->
+    <section id="quiz-section">
+      <div class="progress-wrapper">
+        <div class="progress-info">
+          <span id="step-label">Step 1 of 4</span>
+          <span id="step-percent">25%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Question 1 -->
+      <div class="quiz-step active" id="step-1">
+        <h2 class="quiz-question">Who are you hoping to connect with?</h2>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption(1, 'A Man')">👨 A Man</div>
+          <div class="option-card" onclick="selectOption(1, 'A Woman')">👩 A Woman</div>
+          <div class="option-card" onclick="selectOption(1, 'Open to Either')">✨ Open to Either</div>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="quiz-step" id="step-2">
+        <h2 class="quiz-question">What is your current relationship status?</h2>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption(2, 'Single & Ready')">💫 Single and ready for love</div>
+          <div class="option-card" onclick="selectOption(2, 'Complicated')">🌙 It's complicated right now</div>
+          <div class="option-card" onclick="selectOption(2, 'Curious')">🔮 Just curious about my destiny</div>
+        </div>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="quiz-step" id="step-3">
+        <h2 class="quiz-question">Which quality matters most in your partner?</h2>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption(3, 'Deep Emotional Loyalty')">❤️ Deep emotional loyalty & trust</div>
+          <div class="option-card" onclick="selectOption(3, 'Passion & Adventure')">🔥 Intense passion & adventure</div>
+          <div class="option-card" onclick="selectOption(3, 'Peace & Stability')">🌿 Calm, peace, and stability</div>
+        </div>
+      </div>
+
+      <!-- Question 4: Personal Details -->
+      <div class="quiz-step" id="step-4">
+        <h2 class="quiz-question">Where should we send your sketch & reading?</h2>
+        <div class="input-group">
+          <label>Your First Name</label>
+          <input type="text" id="user-name" placeholder="Enter your first name" required />
+        </div>
+        <div class="input-group">
+          <label>Your Date of Birth (For Astrological Alignment)</label>
+          <input type="date" id="user-dob" required />
+        </div>
+        <div class="input-group">
+          <label>Your Email Address</label>
+          <input type="email" id="user-email" placeholder="you@example.com" required />
+        </div>
+        <button class="cta-btn" style="max-width: 100%; margin-top: 10px;" onclick="finishQuiz()">Generate My Soulmate Match ✨</button>
+      </div>
+    </section>
+
+    <!-- ANALYZING TRANSITION -->
+    <section id="analyzing-screen">
+      <div class="spinner"></div>
+      <h2 style="font-family: 'Cinzel', serif; margin-bottom: 10px;" id="analyzing-text">Aligning your birth chart...</h2>
+      <p style="color: var(--text-muted);">Connecting your answers with our lead intuitive artist...</p>
+    </section>
+
+    <!-- FINAL OFFER / CHECKOUT REDIRECT -->
+    <section id="result-screen">
+      <div class="badge">✨ Match Found & Artist Assigned</div>
+      <h2 style="font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 12px;">
+        <span id="display-name">Friend</span>, Your Soulmate Sketch Is Ready to Begin!
+      </h2>
+      <p style="color: var(--text-muted);">
+        Based on your birth date and preference for <strong id="display-quality" style="color:#fff;"></strong>, our artist has tuned into a strong romantic connection waiting for you.
+      </p>
+
+      <div class="price-box">
+        <div style="font-size: 0.9rem; margin-bottom: 6px;">Limited-Time Today Only Offer</div>
+        <span class="old-price">$59.00</span>
+        <span class="new-price">$19.95</span>
+        <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 8px;">
+          Includes High-Res Digital Portrait + Personality & Timing Reading
+        </div>
+      </div>
+
+      <!-- Replace href with your Stripe / PayPal / Razorpay Payment Link -->
+      <button class="cta-btn" onclick="goToCheckout()">Claim My Sketch Now →</button>
+    </section>
+
+    <!-- SOCIAL PROOF REVIEWS -->
+    <section class="testimonials" id="reviews-section">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"I was skeptical at first, but the eyes and smile in my sketch looked eerily like the guy I met three weeks later at a coffee shop!"</p>
+        <div class="review-author">— Sarah M., Verified Buyer</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Received my drawing within 18 hours. The personality description gave me goosebumps—it described everything I've been praying for."</p>
+        <div class="review-author">— Jessica R., Verified Buyer</div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Disclaimer: All sketches and readings are provided for entertainment, personal reflection, and spiritual insight purposes only. Results vary from person to person.</p>
+      <p style="margin-top: 8px;">© 2026 Aura & Soul Studio. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const quizData = {
+      preference: '',
+      status: '',
+      quality: '',
+      name: '',
+      dob: '',
+      email: ''
+    };
+
+    function startQuiz() {
+      document.getElementById('landing-section').style.display = 'none';
+      document.getElementById('reviews-section').style.display = 'none';
+      document.getElementById('quiz-section').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectOption(step, value) {
+      if (step === 1) quizData.preference = value;
+      if (step === 2) quizData.status = value;
+      if (step === 3) quizData.quality = value;
+
+      const nextStep = step + 1;
+      document.getElementById(`step-${step}`).classList.remove('active');
+      document.getElementById(`step-${nextStep}`).classList.add('active');
+
+      // Update Progress Bar
+      const percent = nextStep * 25;
+      document.getElementById('step-label').innerText = `Step ${nextStep} of 4`;
+      document.getElementById('step-percent').innerText = `${percent}%`;
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+    }
+
+    function finishQuiz() {
+      const name = document.getElementById('user-name').value.trim();
+      const dob = document.getElementById('user-dob').value;
+      const email = document.getElementById('user-email').value.trim();
+
+      if (!name || !dob || !email) {
+        alert('Please fill in your name, birth date, and email to continue.');
+        return;
+      }
+
+      quizData.name = name;
+      quizData.dob = dob;
+      quizData.email = email;
+
+      // Show Analyzing Animation
+      document.getElementById('quiz-section').style.display = 'none';
+      document.getElementById('analyzing-screen').style.display = 'block';
+
+      const statusMessages = [
+        'Aligning your birth chart...',
+        'Reading your energy preferences...',
+        'Matching you with an intuitive artist...'
+      ];
+
+      let msgIndex = 0;
+      const msgInterval = setInterval(() => {
+        msgIndex++;
+        if (msgIndex < statusMessages.length) {
+          document.getElementById('analyzing-text').innerText = statusMessages[msgIndex];
+        }
+      }, 900);
+
+      setTimeout(() => {
+        clearInterval(msgInterval);
+        document.getElementById('analyzing-screen').style.display = 'none';
+        document.getElementById('display-name').innerText = quizData.name;
+        document.getElementById('display-quality').innerText = quizData.quality.toLowerCase();
+        document.getElementById('result-screen').style.display = 'block';
+        document.getElementById('reviews-section').style.display = 'grid';
+      }, 2800);
+    }
+
+    function goToCheckout() {
+      // Yahan apna Stripe Payment Link ya PayPal checkout URL dalein
+      console.log('Captured Lead Data:', quizData);
+      alert('Redirecting to Checkout for ' + quizData.name + ' (' + quizData.email + ')');
+      // window.location.href = "https://buy.stripe.com/your-payment-link";
+    }
+  </script>
+
+</body>
+</html>
